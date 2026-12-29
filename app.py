@@ -122,7 +122,7 @@ else:
                 use_container_width=True,
                 key=f"mat_{crit}",
             )
-            arr = edited_mat.to_numpy(dtype=float)
+            arr = np.array(edited_mat, dtype=float, copy=True)
             # Enforce diagonal = 1 and positive reciprocals cleanly
             for i in range(n_sup):
                 arr[i, i] = 1.0
